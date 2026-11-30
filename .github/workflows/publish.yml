@@ -1,9 +1,14 @@
-on:
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [HIGH] Add npm dependency cache to "deploy-open-vsx" job
+# - [HIGH] Add npm dependency cache to "deploy-vs-market" job
+# Estimated savings: ~8 min/run
+#
+'on':
   release:
     types:
       - released
-  workflow_dispatch:
-
+  workflow_dispatch: null
 name: Publish Extension
 jobs:
   deploy-open-vsx:
@@ -13,6 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - run: npm ci
       - name: Publish to Open VSX Registry
         uses: HaaLeo/publish-vscode-extension@v1
@@ -25,6 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - run: npm ci
       - name: Publish to Visual Studio Marketplace
         uses: HaaLeo/publish-vscode-extension@v1
